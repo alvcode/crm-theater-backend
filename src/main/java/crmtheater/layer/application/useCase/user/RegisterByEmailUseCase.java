@@ -12,7 +12,7 @@ public class RegisterByEmailUseCase {
         this.userRepository = userRepository;
     }
 
-    public function handle() {
-
-    }
+//    public function handle() {
+//
+//    }
 }
