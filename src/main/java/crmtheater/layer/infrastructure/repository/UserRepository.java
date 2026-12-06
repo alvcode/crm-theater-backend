@@ -45,7 +45,10 @@ public class UserRepository implements UserRepositoryInterface {
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("email", email);
 
-        return this.jdbcTemplate.queryForObject(query, params, this::mapUser);
+        return this.jdbcTemplate.query(query, params, this::mapUser)
+                .stream()
+                .findFirst()
+                .orElse(null);
     }
 
     @Override
