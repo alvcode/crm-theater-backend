@@ -6,5 +6,7 @@ public interface UserRepositoryInterface {
 
     boolean existsByEmail(String email);
 
+    UserEntity getByEmail(String email);
+
     UserEntity save(UserEntity user);
 }

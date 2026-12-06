@@ -1,6 +1,8 @@
 package crmtheater.layer.domain.service.factory.user;
 
+import crmtheater.layer.domain.dict.user.UserTokenDictionary;
 import crmtheater.layer.domain.entity.UserEntity;
+import crmtheater.layer.domain.entity.UserTokenEntity;
 import crmtheater.layer.domain.service.utils.HasherServiceInterface;
 
 import java.time.Instant;
@@ -19,9 +21,21 @@ public class UserFactory {
         return new UserEntity(
                 email,
                 phone,
-                hasherService.hashUserPassword(password),
+                this.hasherService.hashUserPassword(password),
                 now,
                 now
+        );
+    }
+
+    public UserTokenEntity getNewToken(int userId) {
+        int expiredAt = (int) (Instant.now().getEpochSecond()
+                + UserTokenDictionary.TOKEN_LIFE_TIME_HOURS * 3600L);
+
+        return new UserTokenEntity(
+                userId,
+                this.hasherService.generateRandomString(UserTokenDictionary.TOKEN_LENGTH),
+                this.hasherService.generateRandomString(UserTokenDictionary.REFRESH_TOKEN_LENGTH),
+                expiredAt
         );
     }
 }

@@ -1,7 +1,6 @@
 package crmtheater.layer.domain.entity;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 
 public class UserEntity {
     private Integer id;

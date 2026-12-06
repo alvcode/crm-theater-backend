@@ -6,6 +6,10 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
@@ -30,6 +34,18 @@ public class UserRepository implements UserRepositoryInterface {
         Boolean exists = this.jdbcTemplate.queryForObject(query, params, Boolean.class);
 
         return Boolean.TRUE.equals(exists);
+    }
+
+    @Override
+    public UserEntity getByEmail(String email) {
+        String query = """
+                select * from users u where u.email = :email
+                """;
+
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("email", email);
+
+        return this.jdbcTemplate.queryForObject(query, params, this::mapUser);
     }
 
     @Override
@@ -63,5 +79,20 @@ public class UserRepository implements UserRepositoryInterface {
         }
 
         return user;
+    }
+
+    private UserEntity mapUser(ResultSet rs, int rowNum) throws SQLException {
+        return new UserEntity(
+                rs.getInt("id"),
+                rs.getString("email"),
+                rs.getObject("phone", Long.class),
+                rs.getString("password"),
+                toInstant(rs.getTimestamp("created_at")),
+                toInstant(rs.getTimestamp("updated_at"))
+        );
+    }
+
+    private Instant toInstant(Timestamp timestamp) {
+        return timestamp != null ? timestamp.toInstant() : null;
     }
 }

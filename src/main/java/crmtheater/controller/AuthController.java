@@ -2,9 +2,12 @@ package crmtheater.controller;
 
 import crmtheater.layer.application.DTO.user.EmailAndPasswordDTO;
 import crmtheater.layer.application.DTO.user.UserDTO;
+import crmtheater.layer.application.useCase.user.LoginByEmailUseCase;
 import crmtheater.layer.application.useCase.user.RegisterByEmailUseCase;
-import crmtheater.request.auth.RegisterRequest;
+import crmtheater.layer.domain.entity.UserTokenEntity;
+import crmtheater.request.auth.EmailAndPasswordRequest;
 import crmtheater.response.auth.UserResponse;
+import crmtheater.response.auth.UserTokenResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,19 +20,31 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final RegisterByEmailUseCase registerByEmailUseCase;
+    private final LoginByEmailUseCase loginByEmailUseCase;
 
     public AuthController(
-            RegisterByEmailUseCase registerByEmailUseCase
+            RegisterByEmailUseCase registerByEmailUseCase,
+            LoginByEmailUseCase loginByEmailUseCase
     ) {
         this.registerByEmailUseCase = registerByEmailUseCase;
+        this.loginByEmailUseCase = loginByEmailUseCase;
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
+    public ResponseEntity<UserResponse> register(@Valid @RequestBody EmailAndPasswordRequest request) {
         UserDTO userDTO = this.registerByEmailUseCase.handle(
                 new EmailAndPasswordDTO(request.email(), request.password())
         );
 
         return ResponseEntity.ok(UserResponse.from(userDTO));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<UserTokenResponse> login(@Valid @RequestBody EmailAndPasswordRequest request) {
+        UserTokenEntity userTokenEntity = this.loginByEmailUseCase.handle(
+                new EmailAndPasswordDTO(request.email(), request.password())
+        );
+
+        return ResponseEntity.ok(UserTokenResponse.from(userTokenEntity));
     }
 }
