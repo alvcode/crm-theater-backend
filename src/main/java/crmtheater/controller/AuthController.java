@@ -3,6 +3,7 @@ package crmtheater.controller;
 import crmtheater.layer.application.DTO.user.EmailAndPasswordDTO;
 import crmtheater.layer.application.DTO.user.UserDTO;
 import crmtheater.layer.application.useCase.user.LoginByEmailUseCase;
+import crmtheater.layer.application.useCase.user.RefreshTokenUseCase;
 import crmtheater.layer.application.useCase.user.RegisterByEmailUseCase;
 import crmtheater.layer.domain.entity.UserTokenEntity;
 import crmtheater.request.auth.EmailAndPasswordRequest;
@@ -21,13 +22,16 @@ public class AuthController {
 
     private final RegisterByEmailUseCase registerByEmailUseCase;
     private final LoginByEmailUseCase loginByEmailUseCase;
+    private final RefreshTokenUseCase refreshTokenUseCase;
 
     public AuthController(
             RegisterByEmailUseCase registerByEmailUseCase,
-            LoginByEmailUseCase loginByEmailUseCase
+            LoginByEmailUseCase loginByEmailUseCase,
+            RefreshTokenUseCase refreshTokenUseCase
     ) {
         this.registerByEmailUseCase = registerByEmailUseCase;
         this.loginByEmailUseCase = loginByEmailUseCase;
+        this.refreshTokenUseCase = refreshTokenUseCase;
     }
 
     @PostMapping("/register")
@@ -46,5 +50,10 @@ public class AuthController {
         );
 
         return ResponseEntity.ok(UserTokenResponse.from(userTokenEntity));
+    }
+
+    @PostMapping("/refresh-token")
+    public ResponseEntity<UserTokenResponse> refreshToken() {
+
     }
 }

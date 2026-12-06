@@ -4,9 +4,11 @@ import crmtheater.layer.domain.dict.user.UserTokenDictionary;
 import crmtheater.layer.domain.entity.UserEntity;
 import crmtheater.layer.domain.entity.UserTokenEntity;
 import crmtheater.layer.domain.service.utils.HasherServiceInterface;
+import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
+@Component
 public class UserFactory {
 
     private final HasherServiceInterface hasherService;
