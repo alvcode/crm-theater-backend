@@ -6,6 +6,9 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+
 @Repository
 public class UserRepository implements UserRepositoryInterface {
 
@@ -16,33 +19,47 @@ public class UserRepository implements UserRepositoryInterface {
     }
 
     @Override
+    public boolean existsByEmail(String email) {
+        String query = """
+                select exists(select 1 from users u where u.email = :email)
+                """;
+
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("email", email);
+
+        Boolean exists = this.jdbcTemplate.queryForObject(query, params, Boolean.class);
+
+        return Boolean.TRUE.equals(exists);
+    }
+
+    @Override
     public UserEntity save(UserEntity user) {
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("email", user.getEmail())
                 .addValue("phone", user.getPhone())
                 .addValue("password", user.getPassword())
-                .addValue("created_at", user.getCreatedAt())
-                .addValue("updated_at", user.getUpdatedAt());
+                .addValue("created_at", LocalDateTime.ofInstant(user.getCreatedAt(), ZoneOffset.UTC))
+                .addValue("updated_at", LocalDateTime.ofInstant(user.getUpdatedAt(), ZoneOffset.UTC));
 
         if (user.isNew()) {
-            String insertQuery = """
+            String query = """
                     INSERT INTO users (email, phone, password, created_at, updated_at)
                     VALUES (:email, :phone, :password, :created_at, :updated_at)
                     RETURNING id
                     """;
-            Integer id = this.jdbcTemplate.queryForObject(insertQuery, params, Integer.class);
+            Integer id = this.jdbcTemplate.queryForObject(query, params, Integer.class);
             if (id != null) {
                 user.setId(id);
             }
         } else {
-            String updateQuery = """
+            String query = """
                     UPDATE users
                     SET email = :email, phone = :phone, password = :password,
                         created_at = :created_at, updated_at = :updated_at
                     WHERE id = :id
                     """;
             params.addValue("id", user.getId());
-            this.jdbcTemplate.update(updateQuery, params);
+            this.jdbcTemplate.update(query, params);
         }
 
         return user;

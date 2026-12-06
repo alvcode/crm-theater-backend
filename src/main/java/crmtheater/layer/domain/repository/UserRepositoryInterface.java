@@ -4,5 +4,7 @@ import crmtheater.layer.domain.entity.UserEntity;
 
 public interface UserRepositoryInterface {
 
+    boolean existsByEmail(String email);
+
     UserEntity save(UserEntity user);
 }

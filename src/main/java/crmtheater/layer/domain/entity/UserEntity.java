@@ -1,5 +1,6 @@
 package crmtheater.layer.domain.entity;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 public class UserEntity {
@@ -7,16 +8,16 @@ public class UserEntity {
     private String email;
     private Long phone;
     private String password;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+    private Instant createdAt;
+    private Instant updatedAt;
 
     public UserEntity(
             Integer id,
             String email,
             Long phone,
             String password,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt
+            Instant createdAt,
+            Instant updatedAt
     ) {
         this.id = id;
         this.email = email;
@@ -30,8 +31,8 @@ public class UserEntity {
             String email,
             Long phone,
             String password,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt
+            Instant createdAt,
+            Instant updatedAt
     ) {
         this(null, email, phone, password, createdAt, updatedAt);
     }
@@ -72,19 +73,19 @@ public class UserEntity {
         this.password = password;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public LocalDateTime getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 }

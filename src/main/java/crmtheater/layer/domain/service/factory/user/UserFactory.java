@@ -3,8 +3,7 @@ package crmtheater.layer.domain.service.factory.user;
 import crmtheater.layer.domain.entity.UserEntity;
 import crmtheater.layer.domain.service.utils.HasherServiceInterface;
 
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
+import java.time.Instant;
 
 public class UserFactory {
 
@@ -15,7 +14,7 @@ public class UserFactory {
     }
 
     public UserEntity getNewUser(String email, Long phone, String password) {
-        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+        Instant now = Instant.now();
 
         return new UserEntity(
                 email,
