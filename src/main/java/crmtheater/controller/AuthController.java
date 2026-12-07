@@ -1,12 +1,14 @@
 package crmtheater.controller;
 
 import crmtheater.layer.application.DTO.user.EmailAndPasswordDTO;
+import crmtheater.layer.application.DTO.user.RefreshTokenDTO;
 import crmtheater.layer.application.DTO.user.UserDTO;
 import crmtheater.layer.application.useCase.user.LoginByEmailUseCase;
 import crmtheater.layer.application.useCase.user.RefreshTokenUseCase;
 import crmtheater.layer.application.useCase.user.RegisterByEmailUseCase;
 import crmtheater.layer.domain.entity.UserTokenEntity;
 import crmtheater.request.auth.EmailAndPasswordRequest;
+import crmtheater.request.auth.RefreshTokenRequest;
 import crmtheater.response.auth.UserResponse;
 import crmtheater.response.auth.UserTokenResponse;
 import jakarta.validation.Valid;
@@ -53,7 +55,11 @@ public class AuthController {
     }
 
     @PostMapping("/refresh-token")
-    public ResponseEntity<UserTokenResponse> refreshToken() {
+    public ResponseEntity<UserTokenResponse> refreshToken(@Valid @RequestBody RefreshTokenRequest request) {
+        UserTokenEntity userTokenEntity = this.refreshTokenUseCase.handle(
+                new RefreshTokenDTO(request.token(), request.refresh_token())
+        );
 
+        return ResponseEntity.ok(UserTokenResponse.from(userTokenEntity));
     }
 }
