@@ -8,5 +8,7 @@ public interface UserRepositoryInterface {
 
     UserEntity getByEmail(String email);
 
+    UserEntity getByToken(String token, int expiredAt);
+
     UserEntity save(UserEntity user);
 }

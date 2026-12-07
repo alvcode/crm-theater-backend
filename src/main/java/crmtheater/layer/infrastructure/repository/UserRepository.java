@@ -52,6 +52,24 @@ public class UserRepository implements UserRepositoryInterface {
     }
 
     @Override
+    public UserEntity getByToken(String token, int expiredAt) {
+        String query = """
+                select u.* from users u
+                inner join user_tokens ut on u.id = ut.user_id
+                where ut.token = :token and ut.expired_at > :expired_at
+                """;
+
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("token", token)
+                .addValue("expired_at", expiredAt);
+
+        return this.jdbcTemplate.query(query, params, this::mapUser)
+                .stream()
+                .findFirst()
+                .orElse(null);
+    }
+
+    @Override
     public UserEntity save(UserEntity user) {
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("email", user.getEmail())
