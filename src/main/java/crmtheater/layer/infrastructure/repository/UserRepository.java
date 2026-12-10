@@ -23,6 +23,17 @@ public class UserRepository implements UserRepositoryInterface {
     }
 
     @Override
+    public boolean existsSomeUsers() {
+        String query = """
+                select exists(select 1 from users)
+                """;
+
+        Boolean exists = this.jdbcTemplate.query(query, rs -> rs.next() && rs.getBoolean(1));
+
+        return Boolean.TRUE.equals(exists);
+    }
+
+    @Override
     public boolean existsByEmail(String email) {
         String query = """
                 select exists(select 1 from users u where u.email = :email)
