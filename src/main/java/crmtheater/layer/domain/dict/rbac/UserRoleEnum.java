@@ -1,4 +1,4 @@
-package crmtheater.layer.domain.dict.user;
+package crmtheater.layer.domain.dict.rbac;
 
 import crmtheater.layer.shared.domain.enums.ValueEnum;
 
